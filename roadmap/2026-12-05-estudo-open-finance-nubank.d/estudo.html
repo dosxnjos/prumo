@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Prumo + Nubank: dá para ver os dois saldos de graça?</title>
+<style>
+  :root {
+    --fundo: #f6f5f1;
+    --papel: #ffffff;
+    --texto: #1d1f22;
+    --suave: #5b6068;
+    --linha: #e2e0d8;
+    --destaque: #0f6b5c;
+    --destaque-fundo: #e3f2ee;
+    --alerta: #9a5b00;
+    --alerta-fundo: #fbf0dc;
+    --nao: #a1322b;
+    --nao-fundo: #f8e6e4;
+    --raio: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #131517;
+      --papel: #1c1f22;
+      --texto: #e8e6e1;
+      --suave: #a3a8ae;
+      --linha: #2e3236;
+      --destaque: #5cc9b3;
+      --destaque-fundo: #16302b;
+      --alerta: #f0b45a;
+      --alerta-fundo: #33281a;
+      --nao: #f08a80;
+      --nao-fundo: #36201e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; }
+  h1 { font-size: 1.65rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .data { color: var(--suave); font-size: .92rem; margin-bottom: 22px; }
+  .resposta {
+    background: var(--destaque-fundo);
+    border-left: 5px solid var(--destaque);
+    border-radius: var(--raio);
+    padding: 18px 20px;
+  }
+  .resposta .grande { font-size: 1.35rem; font-weight: 700; color: var(--destaque); margin-bottom: 8px; }
+  .resposta ul { margin: 8px 0 0; padding-left: 20px; }
+  .resposta li { margin-bottom: 6px; }
+  .cartao {
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .termo { color: var(--suave); font-size: .95rem; }
+  ol.passos { counter-reset: p; list-style: none; padding: 0; margin: 0; }
+  ol.passos > li {
+    counter-increment: p;
+    position: relative;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 14px 16px 14px 58px;
+    margin-bottom: 10px;
+  }
+  ol.passos > li::before {
+    content: counter(p);
+    position: absolute; left: 16px; top: 14px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--destaque); color: var(--papel);
+    font-weight: 700; text-align: center; line-height: 28px; font-size: .95rem;
+  }
+  .quem { display: inline-block; font-size: .8rem; font-weight: 600; padding: 1px 8px; border-radius: 99px;
+          background: var(--alerta-fundo); color: var(--alerta); margin-left: 4px; vertical-align: 1px; }
+  .lista-simples { padding-left: 20px; margin: 0; }
+  .lista-simples li { margin-bottom: 8px; }
+  .aviso { background: var(--alerta-fundo); border-radius: var(--raio); padding: 14px 18px; margin-bottom: 10px; }
+  .aviso strong { color: var(--alerta); }
+  .grade { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .grade { grid-template-columns: 1fr 1fr; } }
+  .grade .cartao { margin: 0; }
+  .selo { font-size: .8rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; display: inline-block; margin-bottom: 6px; }
+  .selo.nao { background: var(--nao-fundo); color: var(--nao); }
+  .selo.talvez { background: var(--alerta-fundo); color: var(--alerta); }
+  details { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px 16px; margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details ul { padding-left: 18px; font-size: .9rem; word-break: break-word; }
+  details li { margin-bottom: 4px; }
+  a { color: var(--destaque); }
+  .rodape { color: var(--suave); font-size: .88rem; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Prumo + Nubank: dá para ver os dois saldos de graça?</h1>
+<p class="data">Estudo de 05/12/2026. Todas as páginas foram lidas nessa data.</p>
+
+<section class="resposta">
+  <div class="grande">Dá, de graça, com uma dúvida em aberto.</div>
+  <p>O "meu plugin" que você viu se chama <strong>Meu Pluggy</strong>. A Pluggy diz, nas páginas oficiais dela, que ler os seus próprios dados por ele é gratuito.</p>
+  <p><strong>A dúvida:</strong> a Pluggy ainda não disse se ler as duas contas, a sua e a dela, num app só da casa conta como uso pessoal. A página do Meu Pluggy diz que o grátis é para usar "os dados das suas próprias contas, para você mesmo" e põe no plano pago "conectar contas de outras pessoas" e "usar os dados dentro de um produto para outras pessoas". Vale perguntar à Pluggy antes de montar.</p>
+  <ul>
+    <li><strong>Cada um precisa da própria conta.</strong> No plano grátis, todas as contas têm de ser da mesma pessoa. Então você tem a sua e ela tem a dela. Isso segue a regra escrita, mas não fecha a dúvida acima: a chave da conta dela ficaria guardada no "porteiro" que você controla (explicado mais abaixo).</li>
+    <li><strong>É só para uso pessoal.</strong> Nada de vender ou usar em empresa.</li>
+    <li><strong>O saldo chega com cerca de um dia de atraso.</strong> O Meu Pluggy atualiza uma vez a cada 24 horas.</li>
+    <li><strong>Não tem garantia.</strong> A Pluggy pode mudar ou acabar com o grátis quando quiser.</li>
+  </ul>
+</section>
+
+<h2>Três palavras que vão aparecer</h2>
+<div class="cartao"><p><strong>Open Finance:</strong> <span class="termo">a regra do Banco Central que deixa você autorizar um banco a mostrar seus dados para outro serviço.</span></p>
+<p><strong>Consentimento:</strong> <span class="termo">essa autorização. Você pede no Meu Pluggy e confirma no app do banco. Pode tirar quando quiser.</span></p>
+<p style="margin:0"><strong>API:</strong> <span class="termo">a porta pela qual um programa pede dados a outro. O Prumo pediria o saldo à Pluggy por ela.</span></p></div>
+
+<h2>O caminho que eu recomendo</h2>
+<ol class="passos">
+  <li><strong>Antes de tudo, você pergunta à Pluggy</strong> se duas pessoas, cada uma com a sua conta, lidas num app só da casa, contam como uso pessoal. Se a resposta for não, o caminho grátis acaba aqui e nada foi montado à toa. <span class="quem">você</span></li>
+  <li><strong>Você e ela criam, cada um, uma conta no Meu Pluggy</strong> e conectam o Nubank. No celular, o app do Nubank pede para confirmar. <span class="quem">vocês</span></li>
+  <li><strong>Cada um entra no painel da Pluggy</strong> com o mesmo login e cria uma "aplicação". É lá que saem as chaves que o Prumo usa. <span class="quem">vocês</span></li>
+  <li><strong>Façam tudo isso no mesmo dia.</strong> O painel abre um teste de 15 dias. A página atual da Pluggy diz que esse teste não atrapalha o uso pessoal. Mas alguém da própria Pluggy já disse o contrário: que é preciso ligar tudo antes de o teste acabar. Melhor não arriscar.</li>
+  <li><strong>Eu monto um pequeno "porteiro" na internet</strong> (um Worker da Cloudflare, grátis). Ele guarda as chaves de vocês dois, busca os saldos e entrega só isso ao Prumo. A Pluggy pede que a chave nunca fique dentro do app.</li>
+  <li><strong>O Prumo ganha um cartão "saldos"</strong> com o seu saldo, o dela e a data de cada um. Sem internet, ele mostra o último que viu. Com essa ligação ao banco desligada em Configurações, o Prumo fica igual a hoje.</li>
+  <li><strong>Depois, se quiserem, os gastos entram sozinhos.</strong> Primeiro Pix e débito. O cartão de crédito fica por último, porque hoje vem com erros (parcelas canceladas e estornos).</li>
+</ol>
+
+<h2>O que você e ela vão precisar fazer</h2>
+<div class="cartao">
+<ul class="lista-simples">
+  <li><strong>Antes de montar, mandar uma pergunta ao suporte do Meu Pluggy</strong>: "duas pessoas, cada uma com a sua conta, lidas num app só de casa, conta como uso pessoal?". Nenhuma página responde isso, e é a principal dúvida do caminho grátis.</li>
+  <li><strong>Criar a conta no Meu Pluggy e no painel da Pluggy</strong>, você no seu nome, ela no dela. É grátis.</li>
+  <li><strong>Confirmar o compartilhamento no app do Nubank</strong>, cada um no próprio celular.</li>
+  <li><strong>Guardar as chaves</strong> que o painel mostra (a chave secreta aparece uma vez só). Nunca mande por chat.</li>
+  <li><strong>Usar uma conta pessoal na Cloudflare</strong> para o porteiro. Se você ainda não tem uma, abrir é decisão sua.</li>
+  <li><strong>Uma vez por ano, cada um refaz a autorização</strong> no painel. O Prumo avisa antes de vencer.</li>
+  <li><strong>A cada 180 dias, trocar a chave secreta</strong> de cada um no painel. Anote a data que o painel mostra: o Prumo vai guardar essa data e avisar antes.</li>
+  <li><strong>Ela precisa concordar</strong> que a chave da conta dela na Pluggy fique guardada no seu porteiro e que o saldo dela passe pela Pluggy e por ele.</li>
+</ul>
+<p style="margin:10px 0 0">Nada disso tem custo. Se algum dia aparecer custo, ele passa por você antes.</p>
+</div>
+
+<h2>O que pode dar errado</h2>
+<div class="aviso"><strong>O grátis acabar, ou a Pluggy dizer que duas pessoas não é uso pessoal.</strong> O plano B seria o extrato do Nubank, que ele manda por e-mail. Mas o Prumo ainda não sabe importar esse arquivo (isso seria construído depois), e falta conferir no app se o arquivo sai num formato que dá para importar.</div>
+<div class="aviso"><strong>A regra de duas pessoas mudar.</strong> As páginas da própria Pluggy se contradizem sobre isso. Com uma conta para cada um, vocês seguem o que está escrito hoje, mas isso não responde a dúvida do uso pessoal.</div>
+<div class="aviso"><strong>Esquecer a renovação anual.</strong> O saldo some do Prumo até alguém renovar. O app vai avisar antes.</div>
+<div class="aviso"><strong>Dado errado no cartão.</strong> Há relatos recentes de parcelas e estornos errados no Nubank por esse caminho. Por isso o cartão fica por último.</div>
+
+<h2>Outros caminhos que olhei e por que não</h2>
+<div class="grade">
+  <div class="cartao"><span class="selo nao">pago</span><h3>Plano comercial da Pluggy</h3><p>A partir de R$ 2.500 por mês. Feito para empresas.</p></div>
+  <div class="cartao"><span class="selo nao">pago</span><h3>Belvo e outros</h3><p>Belvo cobra a partir de R$ 1.500 por mês e diz que não atende uso pessoal. Os outros nem mostram preço.</p></div>
+  <div class="cartao"><span class="selo nao">pago ou sem clareza</span><h3>Apps prontos</h3><p>Os que olhei (Mobills, Organizze, Minhas Economias) cobram pela conexão automática ou não deixam claro se cobram. Nenhum mostrou os dois saldos juntos.</p></div>
+  <div class="cartao"><span class="selo talvez">grátis, ainda não pronto</span><h3>Baixar o extrato</h3><p>O Nubank manda o extrato por e-mail, mas o Prumo ainda não sabe importar esse arquivo (seria construído depois), e falta conferir no app se o arquivo sai num formato que dá para importar. Mesmo pronto, seria manual: alguém baixa e importa todo mês. Fica como plano B.</p></div>
+  <div class="cartao"><span class="selo nao">não funciona</span><h3>Atalho não oficial do Nubank</h3><p>Morreu em 2023, quando o Nubank passou a pedir o rosto. E os termos do Nubank permitem fechar a conta de quem usa.</p></div>
+  <div class="cartao"><span class="selo nao">impossível</span><h3>Ligar direto no Open Finance</h3><p>Só banco e instituição autorizada pelo Banco Central podem. Pessoa física não.</p></div>
+  <div class="cartao"><span class="selo nao">não resolve</span><h3>Conta conjunta no Nubank</h3><p>O Nubank não tem. O "saldo compartilhado" do Ultravioleta é um terceiro bolso e não mostra os dois saldos.</p></div>
+  <div class="cartao"><span class="selo talvez">frágil</span><h3>Ler as notificações do celular</h3><p>Dá para copiar os avisos de compra para uma planilha. Quebra fácil e não traz o saldo.</p></div>
+</div>
+
+<details>
+  <summary>Fontes (abrir)</summary>
+  <p style="font-size:.9rem;margin-top:10px">Todas lidas em 05/12/2026. O estudo técnico completo, com os trechos de cada página, está em <code>estudo.md</code>, nesta mesma pasta.</p>
+  <ul>
+    <li>Meu Pluggy, portal: https://meu.pluggy.ai/</li>
+    <li>Meu Pluggy, guia da API: https://meu.pluggy.ai/api-guide</li>
+    <li>Meu Pluggy, página comercial (regra de mesmo titular): https://www.pluggy.ai/meu-pluggy</li>
+    <li>Preços da Pluggy: https://www.pluggy.ai/precos</li>
+    <li>Termos da Pluggy: https://www.pluggy.ai/docs/termos-e-condicoes-de-uso.pdf</li>
+    <li>Guia de uso pessoal: https://docs.pluggy.ai/en/docs/guides/meu-pluggy-personal-use.md</li>
+    <li>Perguntas frequentes da Pluggy (duas pessoas): https://docs.pluggy.ai/en/docs/get-started/faq.md</li>
+    <li>Chaves e segurança: https://docs.pluggy.ai/en/docs/security/credentials.md</li>
+    <li>Autenticação: https://docs.pluggy.ai/docs/authentication</li>
+    <li>Consentimento: https://docs.pluggy.ai/en/docs/connections/consents.md</li>
+    <li>Item espelho do Meu Pluggy: https://docs.pluggy.ai/en/docs/connections/item.md</li>
+    <li>Transações: https://docs.pluggy.ai/en/docs/products/transactions.md</li>
+    <li>Repositório oficial do Meu Pluggy: https://github.com/pluggyai/meu-pluggy</li>
+    <li>Prazo do teste (resposta da Pluggy): https://github.com/pluggyai/meu-pluggy/issues/12</li>
+    <li>Erros do cartão Nubank: https://github.com/pluggyai/meu-pluggy/issues/33 e https://github.com/pluggyai/meu-pluggy/issues/31</li>
+    <li>Actual Budget com a Pluggy: https://actualbudget.org/docs/advanced/bank-sync/pluggyai</li>
+    <li>Projeto para casais: https://github.com/indaiatech/home-finops</li>
+    <li>App sem servidor parecido com o Prumo: https://github.com/luigol/box-flow/blob/main/docs/design.md</li>
+    <li>Regra do Open Finance (Banco Central): https://normativos.bcb.gov.br/Lists/Normativos/Attachments/51028/Res_Conj_0001_v10_L.pdf</li>
+    <li>Belvo, preços: https://belvo.com/pt-br/planos-precos/</li>
+    <li>Atalho não oficial (pynubank): https://github.com/andreroggeri/pynubank</li>
+    <li>Termos de uso do Nubank: https://nubank.com.br/contrato/termos-de-uso/</li>
+    <li>Extrato do Nubank: https://blog.nubank.com.br/extrato-bancario/</li>
+    <li>Extrato em OFX: https://comunidade.nubank.com.br/novidades/post/exporte-extratos-diretamente-de-sua-conta-nubank-pelo-app-rbRYnw8qndyPd2S</li>
+    <li>Conta conjunta: https://blog.nubank.com.br/conta-conjunta/</li>
+    <li>Saldo compartilhado do Ultravioleta: https://nu.com/pt/sala-de-imprensa/consumidores/espaco-familia-nubank-ultravioleta-lanca-recurso-de-saldo-compartilhado</li>
+    <li>Mobills, preços: https://www.mobills.com.br/pricing/</li>
+    <li>Organizze (parceria Serasa): https://www.serasa.com.br/ajuda/outros-servicos/parceria-organizze-serasa-premium</li>
+    <li>Notificações do celular para planilha (IFTTT): https://ifttt.com/applets/rXrZBGpm-adicionar-gastos-do-nubank-no-google-sheets</li>
+    <li>Cloudflare Workers, plano grátis: https://developers.cloudflare.com/workers/platform/pricing/</li>
+    <li>Cloudflare Workers, segredos: https://developers.cloudflare.com/workers/configuration/secrets/</li>
+  </ul>
+</details>
+
+<p class="rodape">Ainda sem código. Nada foi criado em seu nome, e nenhum banco foi conectado.</p>
+
+</main>
+</body>
+</html>

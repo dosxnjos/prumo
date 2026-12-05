@@ -729,6 +729,11 @@ módulo estiver desligado, tudo das fases 0–7 continua funcionando igual.
     código, é passo de decisão. ⚠️ Custo sai do bolso do Gabriel; o cartão
     corporativo não cobre app pessoal. E se entrar, entra como **módulo**,
     ligado por quem quiser, com a chave de API do próprio usuário.
+    ✅ Feito 05/12/2026, antecipado a pedido do Gabriel (áudio de 16h49): grátis pelo Meu Pluggy,
+    uma conta por pessoa, Worker do próprio usuário como proxy; propõe uma Fase S ("saldos dos
+    dois") antes da Fase 4 e reescreve a Fase 9 com fonte trocável ·
+    [estudo](2026-12-05-estudo-open-finance-nubank.d/estudo.md) ·
+    [plano](2026-12-05-estudo-open-finance-nubank.md).
 
 ### Fase 10 — empacotar para os amigos
 
