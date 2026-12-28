@@ -464,6 +464,43 @@ conferir com uma fatura real.
 
 ---
 
+## Adendo de 28/12/2026: dá para dispensar a Pluggy e ter o saldo em tempo real?
+
+Pergunta do dono (28/12): «A gente realmente precisa da Pluggy? Dá para ter o valor em tempo real?»
+
+**Sem agregador não há caminho automático.** O que já estava acima continua valendo: o Open Finance direto é
+só para instituição autorizada pelo Banco Central, e a API não oficial do Nubank está morta desde 08/2023,
+além de ser proibida nos termos dele (risco de perder a conta). Hoje a Pluggy (Meu Pluggy) é o único caminho
+grátis e automático encontrado.
+
+**Saldo em tempo real:**
+
+- A Pluggy tem um endpoint de saldo em tempo real, `GET /accounts/{id}/balance`, que busca o valor direto na
+  instituição sem esperar a sincronização (resumo de busca de [docs.pluggy.ai/docs/real-time-balance](https://docs.pluggy.ai/docs/real-time-balance),
+  28/12/2026; a página em si não abriu, por bloqueio de rede desta máquina).
+- No item Meu Pluggy, que é o caminho grátis, isso **não está confirmado**. Esse item não aceita atualização
+  forçada (`PATCH` → `400 MEU_PLUGGY_ITEM_UPDATE_NOT_ALLOWED`, seção 3) e sincroniza uma vez por dia.
+- Ligar direto no banco, sem passar pelo Meu Pluggy, é plano pago (a partir de R$ 2.500/mês, seção 1). Para uma
+  casa, a estrutura é ruim: paga preço de empresa por um número que o app do Nubank já mostra de graça.
+  Decisão técnica tomada: não recomendar o plano pago (motivo: custo desproporcional ao uso de uma casa; o que
+  reverteria: a Pluggy confirmar tempo real no Meu Pluggy, ou surgir um plano pessoal barato).
+
+**Quase em tempo real, de graça (o que dá para montar):**
+
+- **iPhone:** a automação «Transação» do app Atalhos dispara quando se paga com o cartão na Carteira (Apple
+  Pay) e entrega o valor e a loja, que um atalho pode mandar ao Worker do Prumo. Limites: só a compra feita pela
+  Carteira (não pega Pix, cartão físico nem compra on-line sem Apple Pay); não dá saldo; há relatos de falha,
+  com valor vazio ou a automação parando de rodar ([fórum da Apple](https://developer.apple.com/forums/thread/765516),
+  [outro relato](https://developer.apple.com/forums/thread/773745), [guia de uso](https://www.idropnews.com/ios-17/this-new-ios-17-shortcut-will-help-you-keep-track-of-your-spending/197589/)).
+- **Android:** capturar a notificação do Nubank (Tasker, MacroDroid) pega compra e Pix na hora, mas quebra quando
+  o texto da notificação muda (seção 4).
+- **Combinação:** o saldo de ontem (Pluggy) mais os gastos de hoje (Atalhos ou notificação) dá um **saldo
+  estimado** do dia. É estimativa, não saldo oficial: o Pix e o que o atalho perder ficam de fora até a
+  sincronização do dia seguinte corrigir.
+
+**Pergunta a mais para a Pluggy** (entra no texto pronto do Contigo): o saldo em tempo real
+(`/accounts/{id}/balance`) funciona num item do Meu Pluggy?
+
 ## Lacunas que ficaram
 
 - Dois titulares num app só como "uso pessoal": não confirmado (perguntar ao suporte).
