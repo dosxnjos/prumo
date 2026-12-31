@@ -501,10 +501,32 @@ grátis e automático encontrado.
 **Pergunta a mais para a Pluggy** (entra no texto pronto do Contigo): o saldo em tempo real
 (`/accounts/{id}/balance`) funciona num item do Meu Pluggy?
 
+## Adendo de 31/12/2026: o Meu Pluggy virou Pluggy Passport (vence as seções 1, 2.1 e a Fase 0 onde divergir)
+
+Lido em 31/12/2026 nas páginas oficiais: [guia de uso pessoal](https://docs.pluggy.ai/en/docs/guides/meu-pluggy-personal-use.md),
+[FAQ](https://docs.pluggy.ai/en/docs/get-started/faq.md), [página do Passport](https://www.pluggy.ai/passport) e
+[guia da API do Passport](https://passport.pluggy.ai/api-guide).
+
+- **Casal: respondido, pode e é grátis.** FAQ: "Couples and families can use Passport for free: each person creates
+  their own account, verifies their own CPF, and connects only the accounts they hold." Conta de outro CPF aparece na
+  carteira, mas não sai pela API ("Holder differs from the verified CPF"). A página comercial diz que não se conecta a
+  conta do cônjuge **na sua** conta, o que é coerente com isso. A pergunta ao suporte deixou de ser necessária.
+- **Sem teste de 15 dias no uso pessoal.** O teste é do Dashboard e dos planos de empresa. A credencial agora sai do
+  próprio Passport, em «Acesso via API», sem Dashboard, Demo nem conector MeuPluggy.
+- **O que a API precisa:** Client ID, Client Secret e o `itemId` de cada banco, copiado em «Acesso via API → Conexões na
+  API» quando o status for «Disponível na API». `GET /v2/items` devolve lista vazia no acesso pessoal (confirmado: 200, n=0).
+- **`https://mcp.passport.pluggy.ai/mcp`** serve só para ligar um assistente de IA (Claude, ChatGPT) às contas, em leitura.
+  O Prumo não usa.
+- **Credencial do dono:** no Doppler pessoal (`pessoal/prd`), `PRUMO_PLUGGY_CLIENT_ID` e `PRUMO_PLUGGY_CLIENT_SECRET`;
+  `POST /auth` respondeu 200 em 31/12. O secret passou pelo chat, então deve ser trocado por um novo no Passport.
+- **A testar com o `itemId`:** `GET /accounts?itemId=` e `GET /accounts/{id}/balance` (saldo em tempo real). A doc só
+  garante o segundo em conectores Open Finance; no acesso direto do Passport ninguém confirmou ainda. A atualização
+  garantida segue a cada 24 h.
+
 ## Lacunas que ficaram
 
-- Dois titulares num app só como "uso pessoal": não confirmado (perguntar ao suporte).
-- Renovação anual depois do trial vencido: não confirmada.
+- Dois titulares num app só como "uso pessoal": respondido em 31/12 (adendo acima): uma conta Passport por CPF, grátis.
+- Renovação anual depois do trial vencido: não confirmada (só vale para o conector MeuPluggy no Dashboard).
 - Pelo proxy MeuPluggy: faturas (`/bills`), `operationType` PIX, `billId` e saldo em tempo real não
   confirmados.
 - Prazo do consentimento Open Finance do Nubank dentro do Meu Pluggy: não confirmado.
