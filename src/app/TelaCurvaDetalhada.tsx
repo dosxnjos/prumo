@@ -59,7 +59,11 @@ export function TelaCurvaDetalhada({ onFechar }: Props) {
   const ativo = indiceAtivo !== null ? serie[indiceAtivo] : null
 
   function aoMoverPonteiro(clientX: number, retangulo: DOMRect) {
-    const relativo = ((clientX - retangulo.left) / retangulo.width) * LARGURA
+    // o desenho mantém a proporção e fica centralizado: em caixa mais larga que
+    // 900x260 sobram margens dos lados, que não fazem parte do gráfico
+    const escala = Math.min(retangulo.width / LARGURA, retangulo.height / ALTURA)
+    const margem = (retangulo.width - LARGURA * escala) / 2
+    const relativo = (clientX - retangulo.left - margem) / escala
     const indice = Math.round((relativo - PAD_ESQ) / passoX)
     setIndiceAtivo(Math.max(0, Math.min(serie.length - 1, indice)))
   }

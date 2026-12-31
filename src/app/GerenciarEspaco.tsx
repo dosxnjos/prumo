@@ -115,6 +115,12 @@ export function GerenciarEspaco({ onVoltar }: Props) {
     try {
       const texto = await arquivo.text()
       const novo = await importarEspaco(texto)
+      // a tela continua aberta, agora no espaço novo: nada digitado no antigo vale
+      setRenomeando(false)
+      setNomeRenomeado(novo.nome)
+      setConfirmandoApagar(false)
+      setNomeConfirmacao('')
+      setReatribuindoMembroId(null)
       setMensagemBackup(
         `Importado como novo espaço: "${novo.nome}". Nada foi sobrescrito — confere o espaço novo; ` +
           'se estiver tudo lá, apaga o antigo em Espaços → apagar.',

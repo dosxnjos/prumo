@@ -2,13 +2,19 @@
 import 'fake-indexeddb/auto'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GerenciarEspaco } from './GerenciarEspaco'
 import { ProvedorEspaco } from './ContextoEspaco'
+import { useEspaco } from './useEspaco'
 import { definirEspacoAtivoId, storeLocal } from '../dados/store-local'
 import { configFinanceiraPadrao } from '../dominio/config'
 
 ;(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+/** O mesmo portão que o `App` faz: carregando, nada na tela. */
+function SoQuandoCarregado({ children }: { children: React.ReactNode }) {
+  return useEspaco().carregando ? null : children
+}
 
 async function esperar(voltas = 20) {
   for (let i = 0; i < voltas; i++) {
@@ -83,5 +89,47 @@ describe('GerenciarEspaco — backup promovido (U3)', () => {
     expect(dadosFinais.config.ultimoBackupEm).toBeTruthy()
 
     root.unmount()
+  })
+})
+
+describe('GerenciarEspaco — importar', () => {
+  it('a tela não é desmontada ao recarregar: a confirmação da importação aparece', async () => {
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const espaco = await storeLocal.criarEspaco('Origem')
+    await definirEspacoAtivoId(espaco.id)
+    const backup = await storeLocal.exportarJSON(espaco.id)
+
+    const root = createRoot(container)
+    act(() => {
+      root.render(
+        <ProvedorEspaco>
+          <SoQuandoCarregado>
+            <GerenciarEspaco onVoltar={() => {}} />
+          </SoQuandoCarregado>
+        </ProvedorEspaco>,
+      )
+    })
+    await esperar()
+
+    // fora do `act`, que juntaria o liga-desliga de `carregando` num desenho só;
+    // e a leitura lenta garante que a tela tenha tempo de redesenhar, como no navegador
+    const listar = storeLocal.listarEspacos.bind(storeLocal)
+    const lenta = vi.spyOn(storeLocal, 'listarEspacos').mockImplementation(async () => {
+      await new Promise((r) => setTimeout(r, 50))
+      return listar()
+    })
+    const ambiente = globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }
+    ambiente.IS_REACT_ACT_ENVIRONMENT = false
+    const arquivo = container.querySelector<HTMLInputElement>('input[type=file]')!
+    Object.defineProperty(arquivo, 'files', { value: [{ text: async () => backup }] })
+    arquivo.dispatchEvent(new Event('change', { bubbles: true }))
+    await new Promise((r) => setTimeout(r, 500))
+    ambiente.IS_REACT_ACT_ENVIRONMENT = true
+    lenta.mockRestore()
+
+    expect(container.textContent).toContain('Importado como novo espaço')
+    act(() => root.unmount())
+    container.remove()
   })
 })

@@ -91,7 +91,8 @@ export function CartaoSaldos({ banco, onConfigurar }: Props) {
 
       {MESMA_ORIGEM && (
         <p className="microcopy limite-aparelho">
-          Os saldos são os mesmos para os dois. Os lançamentos ficam só neste aparelho.
+          Os saldos são os mesmos para os dois. Os lançamentos ficam só neste aparelho: o que uma pessoa lança não
+          aparece para a outra. Para levar dados de outro aparelho, exporte o backup lá e importe aqui.
         </p>
       )}
     </section>

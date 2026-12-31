@@ -47,7 +47,7 @@ export function ProvedorEspaco({ children }: { children: ReactNode }) {
   }, [])
 
   const recarregar = useCallback(async () => {
-    setCarregando(true)
+    // `carregando` é só da primeira carga: religar aqui desmontava a tela aberta
     const lista = await storeLocal.listarEspacos()
     setEspacos(lista)
     await carregarEspacoAtivo(lista)

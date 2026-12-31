@@ -83,6 +83,15 @@ Pedido do Gabriel: «se possível, já deixa esse prumo hospedado na minha cloud
   do roadmap de 05/08 e não entra aqui.
 - O hospedado é a entrega principal. O `.msi` (passo 8) vem depois dele.
 
+## Retomada depois da queda do Terminal (31/12/2026, 09h20; da sessão mãe)
+
+- A aba caiu às ~04h16, no meio do commit. Conferido: **o commit não aconteceu**, os arquivos estão em stage e não há trava do git.
+  Primeiro passo: refazer o commit e o push.
+- A chave da pessoa 1 **não foi trocada**: a do cofre segue valendo e o Worker não precisa ser republicado por isso.
+- `PRUMO_CF_ACCESS_TEMP` ainda não existe. A mãe tenta criá-lo pelo navegador e avisa. Nenhum token já existente no cofre alcança o Access
+  (testados quatro, só leitura). Não esperar parada: seguir com o que não depende dele (docs, `.msi`, provas do Worker do banco).
+- Sem o Access de pé, o app hospedado não se publica.
+
 ## Critério de pronto
 
 - Desligado, o app é igual ao de hoje. Ligado, mostra o saldo real da pessoa 1 com a data, e a pessoa 2 como «falta ligar» até o
@@ -95,3 +104,46 @@ Pedido do Gabriel: «se possível, já deixa esse prumo hospedado na minha cloud
 - Não pôr o secret nem a `apiKey` no app. Não importar transação nem cartão nesta fase.
 - Não usar `localhost:5177`: é a origem dos dados reais.
 - Não contratar nada pago. Commit por pathspec, na `master`, push por SSH.
+
+## Resultado (31/12/2026)
+
+Fecho: final
+
+**O que está no ar.** O servidor dos saldos (`prumo-banco`) e o app hospedado (`prumo`), na Cloudflare pessoal, grátis. O app
+hospedado pede o e-mail, manda um código e só deixa entrar os dois endereços. O endereço completo está no Contigo (leva nome, por
+isso não fica no repo). O instalador novo é `C:\Dev\prumo\Prumo.msi`, gerado e **não instalado**; o de agosto ficou ao lado, como
+`Prumo-2026-08-13.msi`.
+
+**Limite.** Os saldos são os mesmos para os dois. Os lançamentos ficam em cada aparelho: o que uma pessoa lança não aparece para a
+outra; para levar os dados do computador, exportar o backup lá e importar no outro. O hospedado não abre sem internet.
+
+**Instalar no computador, em passos.**
+1. No Prumo que já está instalado: Configurações, «exportar backup».
+2. Abrir o arquivo `Prumo.msi` e avançar até o fim.
+3. No app: Configurações, «módulo banco (saldos)».
+4. Numa janela de terminal na pasta do projeto, `npm run banco -- copiar endereco` e colar no primeiro campo;
+   depois `npm run banco -- copiar token` e colar no segundo.
+5. «testar conexão», escolher de quem é cada conta, «salvar e ligar».
+
+**Trocar a chave da conta 2:** copiar a chave nova no painel da Pluggy e rodar `npm --prefix C:\Dev\prumo run banco -- chave 2`.
+A da conta 1 já foi trocada em 31/12 e vence em 29/06/2027.
+
+**Provas.**
+- Servidor dos saldos: sem token 401, token errado 401, com token 200 e as duas pessoas com saldo; ele não serve o app.
+- App hospedado, sem login e com credencial falsa, em `/`, `/api/saldos`, `/index.html` e no manifesto: tudo redireciona para o
+  login. Endereços de versão e de prévia: desligados (404). Política do login: duas regras, ambas por e-mail. O painel pessoal,
+  que usa a mesma organização, segue pedindo login. O token temporário do Access saiu do cofre e foi revogado.
+- App instalado: provado num app de teste separado (`PrumoTeste`), com saldo fictício; origem `http://tauri.localhost`; de dentro
+  dele o servidor verdadeiro respondeu 200; sem rede mostra o último saldo; desligar apaga o saldo guardado e o token.
+- Módulo desligado: roteiro de 10 passos em `docs/validacao-ao-vivo.md`, sem pedido de rede para fora.
+- Duas rodadas de revisão adversarial (a primeira pelo `revisor-diff`) e uma conferência linha a linha contra este pedido,
+  com os achados consertados.
+
+**Achados antigos, consertados junto:** o balão da curva mostrava outro mês em tela larga, e a confirmação de importação sumia.
+
+**Não provado.** O login com o código de verdade e o app hospedado já logado: é ação de cada pessoa.
+
+Descartei: service worker no app hospedado, porque atrás do login ele é frágil; e um token de serviço para testar o app logado,
+porque seria uma terceira porta além dos dois e-mails.
+Supus: que a sessão de 7 dias serve (o painel pessoal usa 1 dia) e que os rótulos «Conta 1» e «Conta 2» bastam, já que o app
+pergunta de quem é cada conta.

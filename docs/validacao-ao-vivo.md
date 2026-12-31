@@ -74,6 +74,15 @@ servidor local que responda `GET /saldos` com uma resposta inventada (formato em
 5. Desligar: o cartão some e o backup exportado não traz `contasExternas` com
    saldo.
 
+## Execução de 31/12/2026 (módulo banco)
+
+Os 10 passos em Chrome sem janela contra o `dist/`, módulo desligado: 1 a 7, 9 e
+10 passaram, sem erro no console e sem pedido para fora. O 8 falhou por um
+defeito anterior ao módulo (em tela larga o balão da curva mostra outro mês); a
+mensagem de importação também não aparecia. Os dois foram consertados no mesmo
+dia, cada um com teste que falha no código antigo. A parte do módulo foi
+conferida num app de teste do Pake (`PrumoTeste`), com saldo fictício.
+
 ## Execução de 13/08/2026 (fechamento da Fase 5)
 
 Passos 1-5 rodados ao vivo (porta 5211, storage limpo): onboarding →
