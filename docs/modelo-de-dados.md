@@ -64,6 +64,20 @@ O item recorrente (entrada ou saída), substituindo a linha da planilha.
 | `excecoes` | `Record<Mes, {valorCentavos?, pular?}>` | ajuste pontual sem duplicar a regra nem quebrá-la — "em dezembro esse valor é outro" |
 | `criadoEm` / `atualizadoEm` | `string` (ISO) | rastreio de sync futuro |
 
+### `ContaExterna` (módulo banco, `src/dominio/banco.ts`)
+
+Opcional em `DadosEspaco.contasExternas`: o último saldo lido de cada conta.
+Campo novo sem mudar o schema (backup antigo abre; app antigo ignora).
+
+| campo | tipo | descrição |
+| --- | --- | --- |
+| `idExterno` | `string` | id da conta na fonte |
+| `pessoaId` | `string` | qual pessoa da configuração do Worker |
+| `membroId` | `string` | escolhido no app; vazio = "de quem é?" |
+| `rotulo` | `string` | rótulo neutro vindo do Worker |
+| `saldoCentavos` | `number` | inteiro |
+| `saldoEm` | `string` (ISO) | quando o banco atualizou |
+
 ## Tabela de tradução — operação antiga → recorrência nova
 
 A planilha resolvia a coluna *Operação* **relativa ao mês corrente**; o app

@@ -44,6 +44,8 @@ await sharp('public/favicon.svg')
 
 ## Instalar
 
+Antes, **exportar o backup** pelo app que está instalado (Configurações ⚙︎).
+
 ```
 msiexec /i "C:\Dev\prumo\Prumo.msi"
 ```
@@ -53,8 +55,16 @@ instalar — armadilha documentada na memória de referência do Pake.)
 
 ## `vite.config.ts` — por que `base: './'` só no build
 
-O app desktop abre o `dist/index.html` via `file://` (dentro do
-WebView2). Caminhos absolutos (`/assets/...`, o padrão do Vite) resolvem
-contra a raiz do **disco**, não contra a pasta do `index.html`, e quebram
-nesse esquema. `base: './'` no build resolve isso sem afetar o dev server
-(que continua servindo em `/` normalmente).
+O app desktop embute o `dist/` e o serve em `http://tauri.localhost` (dentro
+do WebView2), e não em `file://`. Essa é a origem que o Worker dos saldos
+aceita no CORS e onde o IndexedDB do app fica gravado. `base: './'` deixa o
+mesmo `dist/` abrir também de uma subpasta, sem afetar o dev server nem o
+build hospedado (`--mode web`, que usa `/`).
+
+## Módulo banco no app instalado
+
+1. Configurações (⚙︎) → **módulo banco (saldos)**.
+2. No computador que tem o cofre, na pasta do projeto:
+   `npm run banco -- copiar endereco`, colar no campo do endereço;
+   `npm run banco -- copiar token`, colar no campo do token.
+3. **Testar conexão**, escolher de quem é cada conta, **salvar e ligar**.

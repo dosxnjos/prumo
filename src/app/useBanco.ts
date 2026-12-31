@@ -39,10 +39,12 @@ export function useBanco(): EstadoBanco {
       const meu = ++pedido.current
       ultima.current = Date.now()
       setConsultando(true)
+      // desligado ou trocado enquanto isso (aqui ou em outra aba): não vale
+      const vigente = async () => (await lerConfigBanco())?.token === alvo.token && meu === pedido.current
       try {
+        if (!(await vigente())) return
         const nova = await buscarSaldos(alvo)
-        // resposta de um pedido velho (ou de módulo já desligado) não vale
-        if (meu !== pedido.current) return
+        if (!(await vigente())) return
         setResposta(nova)
         setErro(null)
         if (espacoId) await atualizarContas(espacoId, (atuais) => juntarContas(atuais, nova))

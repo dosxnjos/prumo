@@ -169,6 +169,26 @@ que fazem gate explícito (`if (carregando) return null`, como `App.tsx`
 faz). Em qualquer outro componente, tratar o carregamento do contexto como
 invisível ao DOM e esperar por tempo/estado, não por presença de elemento.
 
+## Cloudflare: nenhuma chave de Workers configura o Access
+
+**Sintoma (31/12/2026):** `POST /access/apps` e `/access/identity_providers`
+respondem 403 com tokens que publicam Workers normalmente.
+
+**Causa:** Access é permissão à parte ("Access: Apps and Policies" e "Access:
+Organizations, Identity Providers, and Groups"), e criar token por API também
+dá 403.
+
+**Correção:** criar pela tela um token temporário com as duas permissões,
+guardar em `PRUMO_CF_ACCESS_TEMP`, rodar `node scripts/access.ts` e apagar o
+token.
+
+## Trocar a chave na Pluggy invalida a antiga
+
+O Worker publicado guarda a própria cópia: chave trocada só no painel ou só no
+cofre derruba a pessoa. Usar `npm run banco -- chave 1|2` (grava nos dois) ou
+republicar com `npm run publicar -- banco`. A chave secreta tem 56 caracteres,
+não é um UUID como o `clientId` e o `itemId`.
+
 ## `git push` rejeitado com 403 — remote HTTPS depende da conta `gh` ativa
 
 **Sintoma (13/08/2026, ao fechar a Fase 0):** `git push` deu

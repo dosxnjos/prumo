@@ -60,6 +60,20 @@ do MCP Playwright com `browser_set_group_label` antes do primeiro
 (`browser_console_messages`) do início ao fim. Falha em qualquer passo:
 registrar o passo, o sintoma exato e não seguir para o `.msi` até corrigir.
 
+## Módulo banco (quando mexer nele)
+
+Sempre com **dado fictício**: nunca saldo real numa tela automatizada. Subir um
+servidor local que responda `GET /saldos` com uma resposta inventada (formato em
+`src/dominio/banco.ts`), com CORS para a porta do teste.
+
+1. Módulo desligado: nenhum cartão, nenhum pedido de rede.
+2. Configurações → módulo banco → endereço e token de teste → testar conexão →
+   salvar: o cartão aparece com valor e data.
+3. Derrubar o servidor e tocar em atualizar: último saldo, com o aviso.
+4. Largura de celular (375 px): sem rolagem lateral.
+5. Desligar: o cartão some e o backup exportado não traz `contasExternas` com
+   saldo.
+
 ## Execução de 13/08/2026 (fechamento da Fase 5)
 
 Passos 1-5 rodados ao vivo (porta 5211, storage limpo): onboarding →

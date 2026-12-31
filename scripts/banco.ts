@@ -57,16 +57,18 @@ async function gravar(itens: { noCofre: string; noWorker: string; valor: string 
 try {
   const [acao, alvo, data] = process.argv.slice(2)
   const n = Number(alvo)
-  if (data !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(data) || Number.isNaN(Date.parse(data)))) {
+  // ida e volta: "30/02" não dá erro no Date, só vira março
+  const existe = (d: string) => !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d
+  if (data !== undefined && !existe(data)) {
     throw new Aviso('a data do vencimento é no formato AAAA-MM-DD')
   }
   if (acao === 'copiar' && (alvo === 'endereco' || alvo === 'token')) {
     copiar(exigir(lerCofre(), alvo === 'token' ? 'PRUMO_BANCO_TOKEN' : 'PRUMO_BANCO_URL'))
     console.log(`copiado (${alvo}): cole no app`)
   } else if (acao === 'chave' && (n === 1 || n === 2)) {
-    const nova = colado(CHAVE)
     const vence = data ?? new Date(Date.now() + VALIDADE_DIAS * 86_400_000).toISOString().slice(0, 10)
     try {
+      const nova = colado(CHAVE)
       await entrar(exigir(lerCofre(), nomePluggy(n, 'CLIENT_ID')), nova)
       await gravar([
         { noCofre: nomePluggy(n, 'CLIENT_SECRET'), noWorker: `PESSOA_${n}_CLIENT_SECRET`, valor: nova },
@@ -78,8 +80,8 @@ try {
     }
     console.log(`ok: chave da pessoa ${n} trocada; vence em ${vence}`)
   } else if (acao === 'conta' && (n === 1 || n === 2)) {
-    const item = colado(UUID)
     try {
+      const item = colado(UUID)
       const cofre = lerCofre()
       const apiKey = await entrar(exigir(cofre, nomePluggy(n, 'CLIENT_ID')), exigir(cofre, nomePluggy(n, 'CLIENT_SECRET')))
       const r = await fetch(`https://api.pluggy.ai/accounts?itemId=${item}`, { headers: { 'X-API-KEY': apiKey } })
