@@ -1,4 +1,5 @@
-import { createStore, del, get, set } from 'idb-keyval'
+import { createStore, del, get, set, update } from 'idb-keyval'
+import type { ContaExterna } from '../dominio/banco'
 import { configFinanceiraPadrao } from '../dominio/config'
 import type { Espaco } from '../dominio/tipos'
 import type { DadosEspaco, Store } from './store'
@@ -106,6 +107,26 @@ export const storeLocal: Store = {
     await this.salvar(espacoNovo.id, arquivo.dados)
     return espacoNovo
   },
+}
+
+/**
+ * Grava só `contasExternas`, numa transação só: a atualização de saldo roda sozinha
+ * e não pode escrever por cima de um item que o usuário está salvando.
+ */
+export async function atualizarContasExternas(
+  espacoId: string,
+  mudar: (atuais: ContaExterna[]) => ContaExterna[],
+): Promise<void> {
+  const chave = chaveEspaco(espacoId)
+  if (!(await get<RegistroEspaco>(chave, db))) return
+  await update<RegistroEspaco>(
+    chave,
+    (registro) => {
+      const dados = migrar(registro!)
+      return { ...registro!, dados: { ...dados, contasExternas: mudar(dados.contasExternas ?? []) } }
+    },
+    db,
+  )
 }
 
 export async function obterEspacoAtivoId(): Promise<string | undefined> {

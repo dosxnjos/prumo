@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react'
 import type { DadosEspaco } from '../dados/store'
+import type { ContaExterna } from '../dominio/banco'
 import type { ConfigFinanceira } from '../dominio/config'
 import type { Espaco, Regra } from '../dominio/tipos'
 
@@ -19,6 +20,8 @@ export interface EstadoEspaco {
    */
   salvarRegras: (espacoId: string, regras: Regra[]) => Promise<void>
   salvarConfig: (espacoId: string, config: ConfigFinanceira) => Promise<void>
+  /** Módulo banco: troca os saldos guardados sem tocar no resto do espaço. */
+  atualizarContas: (espacoId: string, mudar: (atuais: ContaExterna[]) => ContaExterna[]) => Promise<void>
   /** L6: reatribui os itens do membro antigo pro novo dono/'compartilhado', então remove o membro. */
   reatribuirERemoverMembro: (espacoId: string, membroIdAntigo: string, membroIdNovo: string) => Promise<void>
   /** L3 v2: reinsere uma regra apagada (desfazer, via toast) — lê fresco do storage. */

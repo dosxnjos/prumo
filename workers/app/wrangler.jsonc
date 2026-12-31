@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // App hospedado (atrás do Cloudflare Access). Não guarda chave de banco:
+  // pede os saldos ao prumo-banco por dentro.
+  "name": "prumo",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "../../dist-web",
+    "binding": "ASSETS",
+    // todo arquivo passa pelo Worker, que confere o login antes de entregar
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "services": [{ "binding": "BANCO", "service": "prumo-banco", "entrypoint": "Saldos" }]
+}

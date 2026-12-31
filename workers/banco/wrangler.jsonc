@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Porta do app instalado (Bearer) e dono das chaves do banco.
+  "name": "prumo-banco",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": {
+    // origens do app instalado: o .msi (Pake) e o iniciar.bat
+    "ORIGENS": "http://tauri.localhost,https://tauri.localhost,http://localhost:5177"
+  }
+}

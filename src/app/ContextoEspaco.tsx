@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { definirEspacoAtivoId, obterEspacoAtivoId, storeLocal } from '../dados/store-local'
+import { atualizarContasExternas, definirEspacoAtivoId, obterEspacoAtivoId, storeLocal } from '../dados/store-local'
 import type { DadosEspaco } from '../dados/store'
 import { removerMembro } from '../dominio/espaco'
 import type { Espaco } from '../dominio/tipos'
@@ -120,6 +120,13 @@ export function ProvedorEspaco({ children }: { children: ReactNode }) {
     if (ativoId === espacoId) setDados(novosDados)
   }, [])
 
+  const atualizarContas = useCallback(async (espacoId: string, mudar: Parameters<typeof atualizarContasExternas>[1]) => {
+    await atualizarContasExternas(espacoId, mudar)
+    if ((await obterEspacoAtivoId()) !== espacoId) return
+    const frescos = await storeLocal.carregar(espacoId)
+    setDados(frescos)
+  }, [])
+
   const salvarRegras = useCallback(
     (espacoId: string, regras: DadosEspaco['regras']) => salvarDados(espacoId, { regras }),
     [salvarDados],
@@ -178,12 +185,13 @@ export function ProvedorEspaco({ children }: { children: ReactNode }) {
     apagarEspaco,
     salvarRegras,
     salvarConfig,
+    atualizarContas,
     reatribuirERemoverMembro,
     restaurarRegra,
     exportarEspaco,
     importarEspaco,
     recarregar,
-  }), [carregando, espacos, espacoAtivo, dados, selecionarEspaco, criarEspaco, atualizarEspacoAtivo, apagarEspaco, salvarRegras, salvarConfig, reatribuirERemoverMembro, restaurarRegra, exportarEspaco, importarEspaco, recarregar])
+  }), [carregando, espacos, espacoAtivo, dados, selecionarEspaco, criarEspaco, atualizarEspacoAtivo, apagarEspaco, salvarRegras, salvarConfig, atualizarContas, reatribuirERemoverMembro, restaurarRegra, exportarEspaco, importarEspaco, recarregar])
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>
 }

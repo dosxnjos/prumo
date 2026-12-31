@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { CartaoSaldos } from './app/CartaoSaldos'
+import { ModuloBanco } from './app/ModuloBanco'
+import { useBanco } from './app/useBanco'
 import { ConfigFinanceiraTela } from './app/ConfigFinanceiraTela'
 import { ProvedorEspaco } from './app/ContextoEspaco'
 import { CurvaSaldo } from './app/CurvaSaldo'
@@ -19,11 +22,13 @@ type ModalAberto =
   | { tipo: 'regra'; regra: Regra | null; mesOrigem?: Mes }
   | { tipo: 'config' }
   | { tipo: 'curva' }
+  | { tipo: 'banco' }
   | null
 
 function Conteudo() {
   const { carregando, espacoAtivo } = useEspaco()
   const [modal, setModal] = useState<ModalAberto>(null)
+  const banco = useBanco()
 
   if (carregando) return null
   if (!espacoAtivo) return <Onboarding />
@@ -41,6 +46,7 @@ function Conteudo() {
 
       <div className="corpo-app">
         <div className="coluna-principal">
+          <CartaoSaldos banco={banco} onConfigurar={() => setModal({ tipo: 'banco' })} />
           <TelaMes
             onEditarRegra={(regra, mesOrigem) => setModal({ tipo: 'regra', regra, mesOrigem })}
           />
@@ -61,7 +67,10 @@ function Conteudo() {
       {modal?.tipo === 'regra' && (
         <FormularioRegra regra={modal.regra} mesOrigem={modal.mesOrigem} onFechar={() => setModal(null)} />
       )}
-      {modal?.tipo === 'config' && <ConfigFinanceiraTela onFechar={() => setModal(null)} />}
+      {modal?.tipo === 'config' && (
+        <ConfigFinanceiraTela onFechar={() => setModal(null)} onAbrirBanco={() => setModal({ tipo: 'banco' })} />
+      )}
+      {modal?.tipo === 'banco' && <ModuloBanco banco={banco} onFechar={() => setModal(null)} />}
       {modal?.tipo === 'curva' && <TelaCurvaDetalhada onFechar={() => setModal(null)} />}
     </div>
   )

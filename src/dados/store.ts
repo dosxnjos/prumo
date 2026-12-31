@@ -1,3 +1,4 @@
+import type { ContaExterna } from '../dominio/banco'
 import type { ConfigFinanceira } from '../dominio/config'
 import type { Espaco, Regra } from '../dominio/tipos'
 
@@ -5,6 +6,11 @@ import type { Espaco, Regra } from '../dominio/tipos'
 export interface DadosEspaco {
   regras: Regra[]
   config: ConfigFinanceira
+  /**
+   * Módulo banco: último saldo visto. Opcional e sem subir o schema, para backup
+   * antigo abrir aqui e backup novo abrir em app antigo.
+   */
+  contasExternas?: ContaExterna[]
 }
 
 export interface ArquivoExportado {

@@ -2,6 +2,7 @@ import { Component } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 import { entries, createStore } from 'idb-keyval'
 
+// só o `prumo-db`: o token do módulo banco mora no `prumo-banco` e não sai daqui
 async function baixarDadosBrutos() {
   const db = createStore('prumo-db', 'prumo-store')
   const registros = await entries(db)

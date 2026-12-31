@@ -7,13 +7,14 @@ import type { ConfigFinanceira } from '../dominio/config'
 
 interface Props {
   onFechar: () => void
+  onAbrirBanco: () => void
 }
 
 function paraTextoMoeda(centavos: number): string {
   return (centavos / 100).toFixed(2).replace('.', ',')
 }
 
-export function ConfigFinanceiraTela({ onFechar }: Props) {
+export function ConfigFinanceiraTela({ onFechar, onAbrirBanco }: Props) {
   const { espacoAtivo, dados, salvarConfig } = useEspaco()
   const configInicial = dados?.config
   const [config, setConfig] = useState<ConfigFinanceira | null>(configInicial ?? null)
@@ -21,6 +22,8 @@ export function ConfigFinanceiraTela({ onFechar }: Props) {
   const [peDeMeiaTexto, setPeDeMeiaTexto] = useState(configInicial ? paraTextoMoeda(configInicial.peDeMeiaAtualCentavos) : '')
   const [reservaTexto, setReservaTexto] = useState(configInicial ? paraTextoMoeda(configInicial.reservaAtualCentavos) : '')
   const [salvando, setSalvando] = useState(false)
+  const [editou, setEditou] = useState(false)
+  const [avisoModulo, setAvisoModulo] = useState(false)
 
   if (!config || !espacoAtivo) return null
 
@@ -61,6 +64,9 @@ export function ConfigFinanceiraTela({ onFechar }: Props) {
     <Modal onFechar={onFechar} onSubmit={salvar} className="config-financeira" titulo="Configuração financeira">
       <h2>Configuração financeira</h2>
       <p className="subtitulo">vale só para o espaço "{espacoAtivo.nome}"</p>
+
+      {/* `onChange` sobe de qualquer campo: trocar de modal jogaria fora o digitado */}
+      <div onChange={() => setEditou(true)} style={{ display: 'contents' }}>
 
       <fieldset className="secao-config">
         <legend>Rendimento</legend>
@@ -146,6 +152,15 @@ export function ConfigFinanceiraTela({ onFechar }: Props) {
           Reserva livre atual
           <input value={reservaTexto} onChange={(e) => setReservaTexto(e.target.value)} placeholder="0,00" inputMode="decimal" />
         </label>
+      </fieldset>
+      </div>
+
+      <fieldset className="secao-config">
+        <legend>Módulos</legend>
+        <button type="button" onClick={() => (editou ? setAvisoModulo(true) : onAbrirBanco())}>
+          módulo banco (saldos)
+        </button>
+        {avisoModulo && <p className="microcopy">salve ou cancele o que você mudou antes de abrir o módulo.</p>}
       </fieldset>
 
       <div className="acoes">

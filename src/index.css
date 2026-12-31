@@ -279,6 +279,88 @@ select:disabled {
   padding: 0.2em 0.4em;
 }
 
+/* módulo banco: o mesmo fio de prumo dos grupos, na cor do membro */
+.cartao-saldos {
+  margin: var(--esp-3) 0 0;
+  padding: var(--esp-3);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-md);
+}
+
+.cabecalho-saldos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.cabecalho-saldos h2 {
+  font-size: var(--tipo-base);
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.cabecalho-saldos button {
+  font-size: var(--tipo-caption);
+  color: var(--acento);
+}
+
+.cartao-saldos ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cartao-saldos li {
+  border-left: 3px solid;
+  padding-left: var(--esp-3);
+  margin-top: var(--esp-3);
+}
+
+.dono-saldo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: var(--tipo-caption);
+  font-weight: 500;
+}
+
+.dono-saldo .de-quem {
+  font-size: var(--tipo-caption);
+  color: var(--acento);
+}
+
+.linha-saldo {
+  display: flex;
+  flex-direction: column;
+}
+
+.linha-saldo .valor {
+  font-size: var(--tipo-titulo);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.linha-saldo .valor.saida {
+  color: var(--saida);
+}
+
+.data-saldo {
+  font-size: var(--tipo-caption);
+  opacity: 0.7;
+}
+
+.aviso-saldos {
+  font-size: var(--tipo-caption);
+  color: var(--saida);
+  margin: var(--esp-1) 0 0;
+}
+
+.limite-aparelho {
+  margin: var(--esp-3) 0 0;
+}
+
 .progresso-pe-de-meia {
   margin: 12px 0;
   padding: 10px 12px;

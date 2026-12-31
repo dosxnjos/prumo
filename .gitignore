@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-web
+.wrangler/
+.dev.vars
 *.local
 
 # artefatos de build do app desktop (pake/Tauri) — refazer com
