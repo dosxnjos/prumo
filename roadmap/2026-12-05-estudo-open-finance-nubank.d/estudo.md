@@ -519,9 +519,14 @@ Lido em 31/12/2026 nas páginas oficiais: [guia de uso pessoal](https://docs.plu
   O Prumo não usa.
 - **Credencial do dono:** no Doppler pessoal (`pessoal/prd`), `PRUMO_PLUGGY_CLIENT_ID` e `PRUMO_PLUGGY_CLIENT_SECRET`;
   `POST /auth` respondeu 200 em 31/12. O secret passou pelo chat, então deve ser trocado por um novo no Passport.
-- **A testar com o `itemId`:** `GET /accounts?itemId=` e `GET /accounts/{id}/balance` (saldo em tempo real). A doc só
-  garante o segundo em conectores Open Finance; no acesso direto do Passport ninguém confirmou ainda. A atualização
-  garantida segue a cada 24 h.
+- **Testado com o Nubank do dono em 31/12, ~01h24** (`itemId` no Doppler pessoal, `PRUMO_PLUGGY_ITEM_NUBANK`):
+  - `GET /accounts?itemId=` → 200, uma conta corrente com saldo.
+  - **Saldo em tempo real não funciona no grátis:** `GET /accounts/{id}/balance` → `400 CONNECTOR_IS_NOT_OPEN_FINANCE`
+    (o item é do conector 200, MeuPluggy). Fica a atualização a cada 24 h (`nextAutoSyncAt`).
+  - `GET /v2/transactions` → 200; a 1ª página trouxe 437 transações de 31/12/2025 a 30/12/2026, todas com categoria.
+    Pix e débito já dão para importar.
+  - O cartão de crédito não apareceu entre as contas. O secret atual vence em 29/06/2027.
+  - A conta da esposa, ligada na carteira do dono, aparece como «Titular diferente do CPF verificado» e fora da API.
 
 ## Lacunas que ficaram
 
