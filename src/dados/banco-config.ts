@@ -15,7 +15,7 @@ export interface ConfigBanco {
 export const MESMA_ORIGEM = import.meta.env.VITE_BANCO_MESMA_ORIGEM === '1'
 
 const CHAVE = 'config'
-// o banco só é criado quando alguém usa: com o módulo nunca ligado, ler não muda nada no app
+// banco à parte: ler com o módulo nunca ligado só cria um banco vazio, sem tocar no do app
 const banco = () => createStore('prumo-banco', 'modulo')
 
 export async function lerConfigBanco(): Promise<ConfigBanco | null> {
