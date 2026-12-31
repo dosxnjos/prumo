@@ -140,6 +140,9 @@ A da conta 1 já foi trocada em 31/12 e vence em 29/06/2027.
   com os achados consertados.
 
 **Achados antigos, consertados junto:** o balão da curva mostrava outro mês em tela larga, e a confirmação de importação sumia.
+Depois do conserto: 140 testes, o app publicado e provado de novo, instalador novo, e os 10 passos em navegador sem janela
+todos certos (o balão acertou todos os meses em 375, 1280 e 1920 px). Trocar de espaço agora mantém o mês que estava aberto.
+No celular, o aviso dos lançamentos e a importação só aparecem depois de criar o primeiro espaço.
 
 **Não provado.** O login com o código de verdade e o app hospedado já logado: é ação de cada pessoa.
 
