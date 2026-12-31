@@ -60,6 +60,29 @@ Cloudflare que guarda as chaves. Com o módulo desligado, o app fica idêntico a
 - [ ] 8. Docs (README: o que sai do aparelho com o módulo ligado; ARMADILHAS), hub e diário. Gerar o `Prumo.msi` com o mesmo Pake e as
   mesmas opções, para não mudar a pasta dos dados. **Não instalar**: quem instala é ele.
 
+## Acréscimo de 31/12/2026 (vence o que estiver acima e divergir)
+
+Pedido do Gabriel: «se possível, já deixa esse prumo hospedado na minha cloudflare pessoal, com login via token por email»
+
+- **itemId da pessoa 2 existe:** `PRUMO_PLUGGY2_ITEM_NUBANK` no Doppler pessoal. Testado: 200, uma conta corrente com saldo. A pessoa 2
+  entra com saldo real; «falta ligar» segue só como estado do código.
+- **Cartão:** o da pessoa 1 está cancelado (dito por ele). Nada a fazer nesta fase.
+- [ ] 9. **Hospedar o Prumo na Cloudflare pessoal**, no plano grátis, atrás do Cloudflare Access com código por e-mail (OTP).
+  - Só entram os dois e-mails de `PRUMO_ACESSO_EMAILS` (Doppler pessoal). Os e-mails nunca vão ao repo, ao md nem ao commit.
+  - Preferência técnica: app e API na mesma origem (um Worker com os arquivos estáticos e `/api`), para o login valer para os dois e o
+    app hospedado não precisar de URL nem token colados. O Worker confere o JWT do Access (assinatura, `aud`, emissor e e-mail), nunca
+    só a presença do cabeçalho. O `.msi` continua com Bearer; a rota dele não pode abrir o app hospedado nem furar o Access.
+  - Precedente que funciona nesta conta: o painel pessoal (`C:\Dev\cerebro\projetos\painel-pessoal.md`, Pages + Access, Zero Trust Free).
+    Ler como ele cobre produção e previews. O endereço direto (`*.workers.dev`, `*.pages.dev`, preview) não pode ficar aberto.
+  - Ordem: o Access fica de pé antes de as chaves existirem no Worker publicado.
+  - Provas: sem login, a página e `/api/saldos` não respondem com dado, em todos os endereços; JWT falso → recusado; a política lista
+    exatamente dois e-mails. O login com código de verdade é ação de cada pessoa.
+  - Abrir bem no celular e poder ir para a tela de início (manifesto e ícone).
+- **Limite a dizer na tela e no Resultado:** o app guarda os lançamentos em cada aparelho. No hospedado os dois veem os saldos, mas o que
+  uma pessoa lança não aparece para a outra; para levar os dados do computador, exportar e importar o backup. A sincronização é a Fase 8
+  do roadmap de 05/08 e não entra aqui.
+- O hospedado é a entrega principal. O `.msi` (passo 8) vem depois dele.
+
 ## Critério de pronto
 
 - Desligado, o app é igual ao de hoje. Ligado, mostra o saldo real da pessoa 1 com a data, e a pessoa 2 como «falta ligar» até o
